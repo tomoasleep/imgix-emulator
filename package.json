@@ -1,6 +1,6 @@
 {
   "name": "imgix-emulator",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Unofficial local emulator for the imgix image rendering service",
   "type": "module",
   "bin": {

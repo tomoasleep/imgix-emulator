@@ -8,24 +8,31 @@ This is an unofficial project. It is not affiliated with or endorsed by imgix.
 
 ## Quick start
 
-You need Node.js 24 or later and pnpm.
+Create `imgix-emulator.yml`:
+
+```yaml
+sources:
+  - name: my-proxy
+    type: web_proxy
+    secureUrlToken: local-token
+```
+
+Start the emulator with Docker. The image supports `linux/amd64` and `linux/arm64`.
 
 ```bash
-pnpm install
-cp imgix-emulator.example.yml imgix-emulator.yml
-pnpm start
+docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/imgix-emulator.yml:/config/imgix-emulator.yml:ro" ghcr.io/tomoasleep/imgix-emulator
 ```
 
 Open <http://localhost:8080/> and paste an imgix URL. The emulator redirects to the same path and query on the local source.
 
-With Docker:
+Keep `port: 8080` in the configuration when you use this command. In a container, `localhost` is the container itself. Use `host.docker.internal` (Docker Desktop) or a Compose service name to reach an origin outside it.
+
+To run it from a checkout, you need Node.js 24 or later and pnpm:
 
 ```bash
-docker build -t imgix-emulator .
-docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/imgix-emulator.yml:/config/imgix-emulator.yml:ro" imgix-emulator
+pnpm install
+pnpm start
 ```
-
-Keep `port: 8080` in the configuration when you use this command. In a container, `localhost` is the container itself. Use `host.docker.internal` (Docker Desktop) or a Compose service name to reach an origin outside it.
 
 ## How a source is selected
 
@@ -124,6 +131,8 @@ Base64 variants such as `txt64`, indexed layers such as `mark[1]`, and the `~tex
 pnpm test
 pnpm typecheck
 ```
+
+Pushing a tag such as `v0.1.0` publishes the image to the GitHub Container Registry.
 
 ## License
 
