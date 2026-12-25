@@ -37,7 +37,7 @@ The `Host` header selects the source. A source named `photos` answers to:
 
 Some HTTP clients and system resolvers do not resolve `*.localhost`. Add the name to `/etc/hosts` for those.
 
-Some imgix client libraries reject a domain with a port (imgix-rb, for example). Run the emulator on port 80 and turn HTTPS off in the client:
+Some imgix client libraries reject a domain with a port (imgix-rb, for example). Serve the emulator on port 80 and turn HTTPS off in the client. Binding port 80 usually needs elevated privileges, so publish it with Docker (`-p 127.0.0.1:80:8080`) or put a reverse proxy that keeps the `Host` header in front.
 
 ```ruby
 Imgix::Client.new(domain: "photos.localhost", secure_url_token: "local-token", use_https: false)
