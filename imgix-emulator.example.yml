@@ -1,0 +1,27 @@
+port: 8080
+
+sources:
+  - name: my-proxy
+    type: web_proxy
+    secureUrlToken: local-token
+
+  - name: my-bucket
+    type: s3
+    bucket: my-bucket
+    region: ap-northeast-1
+
+  - name: my-minio
+    type: s3
+    endpoint: http://localhost:9000
+    bucket: images
+    prefix: uploads
+    accessKeyId: minioadmin
+    secretAccessKey: minioadmin
+    defaultParams:
+      auto: format,compress
+
+  - name: my-folder
+    type: web_folder
+    baseUrl: https://www.example.com/images/
+    domains:
+      - images.example.com
